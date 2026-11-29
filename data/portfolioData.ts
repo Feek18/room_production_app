@@ -2,44 +2,44 @@ export interface PortfolioItem {
   title: string;
   category: string;
   image: string;
-  spanClass: string;
+  waText: string;
 }
 
 export const getPortfolioItems = (t: (key: string) => string): PortfolioItem[] => [
   {
-    title: "Hana Casual Line",
-    category: t("prod.2.title"),
+    title: t("port.1.title"),
+    category: t("port.1.cat"),
     image: "/images/SAVE_20260628_165938.jpg",
-    spanClass: "md:col-span-1 lg:col-span-1"
+    waText: t("port.wa").replace("{title}", t("port.1.title"))
   },
   {
-    title: "Bali Riders Club",
-    category: t("path.1.title"),
+    title: t("port.2.title"),
+    category: t("port.2.cat"),
     image: "/images/SAVE_20260628_165952.jpg",
-    spanClass: "md:col-span-1 lg:col-span-1"
+    waText: t("port.wa").replace("{title}", t("port.2.title"))
   },
   {
-    title: "Kopi Studio Workwear",
-    category: t("prod.1.title"),
+    title: t("port.3.title"),
+    category: t("port.3.cat"),
     image: "/images/IMG_1241.JPG.jpeg",
-    spanClass: "md:col-span-1 lg:col-span-1"
+    waText: t("port.wa").replace("{title}", t("port.3.title"))
   },
   {
-    title: "Premium Stitching Craft",
-    category: "Makloon / Jasa Jahit",
+    title: t("port.4.title"),
+    category: t("port.4.cat"),
     image: "/images/SAVE_20260628_170030.jpg",
-    spanClass: "md:col-span-1 lg:col-span-1"
+    waText: t("port.wa").replace("{title}", t("port.4.title"))
   },
   {
-    title: "Summer Resort Collection",
-    category: t("prod.2.title"),
-    image: "/images/SAVE_20260628_165959.jpg",
-    spanClass: "md:col-span-1 lg:col-span-1"
+    title: t("port.5.title"),
+    category: t("port.5.cat"),
+    image: "/images/SAVE_20260628_170008.jpg",
+    waText: t("port.wa").replace("{title}", t("port.5.title"))
   },
   {
-    title: "Minimalist Linen Merch",
-    category: t("prod.3.title"),
+    title: t("port.6.title"),
+    category: t("port.6.cat"),
     image: "/images/SAVE_20260628_170036.jpg",
-    spanClass: "md:col-span-1 lg:col-span-1"
+    waText: t("port.wa").replace("{title}", t("port.6.title"))
   }
 ];

@@ -1,7 +1,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import MarqueeBanner from "@/components/sections/MarqueeBanner";
-import CorePositioning from "@/components/sections/CorePositioning";
+import VisionPositioning from "@/components/sections/VisionPositioning";
+import ProcessTimeline from "@/components/sections/ProcessTimeline";
 import ChoosePath from "@/components/sections/ChoosePath";
 import WhyUs from "@/components/sections/WhyUs";
 import Products from "@/components/sections/Products";
@@ -15,18 +16,29 @@ export default function Home() {
     <>
       <Navbar />
       <main className="flex-1 flex flex-col">
+        {/* Hero */}
         <Hero />
+        {/* Marquee Banner */}
         <MarqueeBanner />
-        <CorePositioning />
+        {/* Vision & Positioning */}
+        <VisionPositioning />
+        {/* Process (5 Phase) */}
+        <ProcessTimeline />
+        {/* Choose Your Path */}
         <ChoosePath />
+        {/* Why Choose Us */}
         <WhyUs />
+        {/* Products */}
         <Products />
+        {/* Portfolio */}
         <Portfolio />
+        {/* FAQ */}
         <Faq />
+        {/* Map & Workshop */}
         <MapSection />
       </main>
+      {/* CTA penutup + footer */}
       <Footer />
     </>
   );
 }
-

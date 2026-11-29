@@ -3,8 +3,8 @@
 :root {
   --background: #FAF9F5;
   --foreground: #111C2B;
-  --accent: #0097C2;
-  --accent-muted: #E0F2FE;
+  --accent: #0097C2;        /* brand accent: use on dark backgrounds or for non-text */
+  --accent-ink: #007A9E;    /* darker accent for text/links on light backgrounds (WCAG AA) */
   --atelier-dark: #101824;
   --atelier-dark-surface: #182232;
   --border-color: #E5E7EB;
@@ -15,7 +15,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
-  --color-accent-muted: var(--accent-muted);
+  --color-accent-ink: var(--accent-ink);
   --color-atelier-dark: var(--atelier-dark);
   --color-atelier-dark-surface: var(--atelier-dark-surface);
   --color-border-custom: var(--border-color);
@@ -24,27 +24,34 @@
   --font-display: var(--font-outfit);
 }
 
+html {
+  scroll-padding-top: 88px;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-jakarta), sans-serif;
-  letter-spacing: -0.01em;
+  line-height: 1.6;
 }
 
-/* Smooth Atelier Marquee */
-@keyframes marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
   }
-  100% {
-    transform: translate3d(-100%, 0, 0);
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }

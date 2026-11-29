@@ -1,90 +1,58 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { container, section, h2 } from "@/components/common/ui";
+import Reveal from "@/components/common/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
-import { getWhyUsReasons } from "@/data/whyUsData";
 
 export default function WhyUs() {
   const { t } = useLanguage();
-  const reasons = getWhyUsReasons(t);
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-    },
-  };
+  const reasons = [
+    { num: "01", title: t("why.1.title"), desc: t("why.1.desc") },
+    { num: "02", title: t("why.2.title"), desc: t("why.2.desc") },
+    { num: "03", title: t("why.3.title"), desc: t("why.3.desc") },
+    { num: "04", title: t("why.4.title"), desc: t("why.4.desc") },
+    { num: "05", title: t("why.5.title"), desc: t("why.5.desc") },
+    { num: "06", title: t("why.6.title"), desc: t("why.6.desc") },
+    { num: "07", title: t("why.7.title"), desc: t("why.7.desc") },
+  ];
 
   return (
-    <section id="why-us" className="py-24 md:py-36 bg-[#FAF9F5] border-b border-[#E5E7EB]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section id="why-us" className={`${section} bg-white border-b border-[#E5E7EB]`}>
+      <div className={container}>
         
         {/* Section Header */}
-        <div className="max-w-xl mb-16 md:mb-20">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="w-2 h-2 bg-[#0097C2]" />
-            <span className="text-[11px] uppercase font-sans tracking-[0.3em] text-[#0097C2] font-bold">
-              {t("why.badge")}
-            </span>
+        <Reveal>
+          <div className="max-w-xl mb-12 md:mb-16 text-left">
+            <h2 className={h2}>{t("why.heading")}</h2>
           </div>
-          <h2 className="font-display font-black text-3xl md:text-5xl tracking-tight text-[#111C2B]">
-            {t("why.title")}
-          </h2>
-          <p className="font-sans text-neutral-600 text-sm md:text-base mt-4 leading-relaxed">
-            {t("why.desc")}
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Reasons Grid with Crisp Minimalist Styling */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-        >
-          {reasons.map((reason, index) => {
-            const Icon = reason.icon;
-            const indexFormatted = String(index + 1).padStart(2, "0");
-            return (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="bg-white border border-[#E5E7EB] p-8 flex flex-col justify-between hover:border-[#0097C2]/70 transition-colors duration-300 group"
-              >
+        {/* 7 Numbered Points in a 2-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
+          {reasons.map((item, idx) => (
+            <Reveal
+              key={item.num}
+              delay={idx * 0.04}
+              className={idx === 6 ? "md:col-span-2" : ""}
+            >
+              <div className="p-6 md:p-8 bg-[#FAF9F5] border border-[#E5E7EB] rounded-lg flex flex-col sm:flex-row items-start gap-5 h-full hover:border-[#111C2B] transition-colors duration-200">
+                <div className="font-mono text-2xl font-bold text-[#007A9E] tracking-tight shrink-0">
+                  {item.num}
+                </div>
+
                 <div>
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-100">
-                    <span className="font-mono text-xs text-neutral-400 font-bold group-hover:text-[#0097C2] transition-colors">
-                      {indexFormatted}
-                    </span>
-                    <div className="w-9 h-9 rounded bg-neutral-50 border border-neutral-200 flex items-center justify-center text-[#111C2B] group-hover:bg-[#111C2B] group-hover:text-white group-hover:border-[#111C2B] transition-all duration-300">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                  </div>
-                  
-                  <h3 className="font-display font-bold text-lg md:text-xl tracking-tight text-[#111C2B] mb-3">
-                    {reason.title}
+                  <h3 className="font-display font-bold text-xl text-[#111C2B] tracking-tight mb-2">
+                    {item.title}
                   </h3>
-                  
-                  <p className="font-sans text-neutral-600 text-xs md:text-sm leading-relaxed">
-                    {reason.description}
+                  <p className="font-sans text-neutral-700 text-base leading-[1.6]">
+                    {item.desc}
                   </p>
                 </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
 
       </div>
     </section>

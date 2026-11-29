@@ -1,100 +1,92 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { container, section, h2, btnPrimary, waLink } from "@/components/common/ui";
+import Reveal from "@/components/common/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
-import { getChoosePaths } from "@/data/choosePathData";
 
 export default function ChoosePath() {
   const { t } = useLanguage();
-  const paths = getChoosePaths(t);
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.12,
-      },
+  const paths = [
+    {
+      num: "01",
+      label: t("paths.1.label"),
+      tagline: t("paths.1.tagline"),
+      desc: t("paths.1.desc"),
+      cta: t("paths.1.cta"),
+      waText: t("paths.1.wa"),
     },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 25 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
+    {
+      num: "02",
+      label: t("paths.2.label"),
+      tagline: t("paths.2.tagline"),
+      desc: t("paths.2.desc"),
+      cta: t("paths.2.cta"),
+      waText: t("paths.2.wa"),
     },
-  };
+    {
+      num: "03",
+      label: t("paths.3.label"),
+      tagline: t("paths.3.tagline"),
+      desc: t("paths.3.desc"),
+      cta: t("paths.3.cta"),
+      waText: t("paths.3.wa"),
+    },
+  ];
 
   return (
-    <section id="choose-path" className="py-24 md:py-36 bg-[#FAF9F5] border-b border-[#E5E7EB]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section id="paths" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
+      <div className={container}>
         
         {/* Section Header */}
-        <div className="max-w-xl mb-16 md:mb-20">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="w-2 h-2 bg-[#0097C2]" />
-            <span className="text-[11px] uppercase font-sans tracking-[0.3em] text-[#0097C2] font-bold">
-              {t("path.badge")}
-            </span>
+        <Reveal>
+          <div className="max-w-xl mb-12 md:mb-16 text-left">
+            <h2 className={h2}>{t("paths.heading")}</h2>
           </div>
-          <h2 className="font-display font-black text-3xl md:text-5xl tracking-tight text-[#111C2B]">
-            {t("path.title")}
-          </h2>
-          <p className="font-sans text-neutral-600 text-sm md:text-base mt-4 leading-relaxed">
-            {t("path.desc")}
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Path Grid with Swiss-style Hairline Bordering */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-0 border-y lg:border-y-0 lg:border-x border-[#E5E7EB] divide-y lg:divide-y-0 lg:divide-x divide-[#E5E7EB] bg-white"
-        >
-          {paths.map((path) => {
-            const Icon = path.icon;
-            return (
-              <motion.a
-                key={path.num}
-                variants={itemVariants}
-                href={`https://wa.me/6289644005097?text=${encodeURIComponent(path.waText)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative p-8 md:p-12 flex flex-col justify-between hover:bg-[#111C2B] transition-all duration-400 bg-white text-[#111C2B] hover:text-[#FAF9F5]"
-              >
+        {/* 3 Equal-Height Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-stretch">
+          {paths.map((path, idx) => (
+            <Reveal key={path.num} delay={idx * 0.06} className="h-full">
+              <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 md:p-8 flex flex-col justify-between h-full text-left hover:border-[#111C2B] transition-colors duration-200">
                 <div>
-                  <div className="flex justify-between items-start mb-8 pb-4 border-b border-[#E5E7EB] group-hover:border-[#243042] transition-colors duration-400">
-                    <span className="font-mono text-xs tracking-widest text-neutral-400 group-hover:text-[#0097C2] font-bold transition-colors duration-300">
-                      [ PATH {path.num} ]
+                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-neutral-100">
+                    <span className="font-mono text-sm font-bold text-neutral-500">
+                      {path.num}
                     </span>
-                    <Icon className="w-5 h-5 text-neutral-400 group-hover:text-[#0097C2] transition-colors duration-300" />
+                    <span className="font-sans text-xs font-bold tracking-wider text-[#007A9E]">
+                      {path.label}
+                    </span>
                   </div>
 
-                  <h3 className="font-display font-black text-2xl md:text-3xl tracking-tight mb-4 group-hover:text-white">
-                    {path.title}
-                  </h3>
+                  {path.tagline && (
+                    <h3 className="font-display font-bold text-2xl text-[#111C2B] tracking-tight mb-3">
+                      {path.tagline}
+                    </h3>
+                  )}
 
-                  <p className="font-sans text-neutral-600 group-hover:text-slate-300 text-sm leading-relaxed mb-8 transition-colors duration-300">
-                    {path.description}
+                  <p className="font-sans text-neutral-700 text-base leading-[1.6] mb-6">
+                    {path.desc}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-5 border-t border-[#E5E7EB] group-hover:border-[#243042] transition-colors duration-400">
-                  <span className="font-sans text-xs uppercase tracking-widest font-semibold group-hover:text-[#FAF9F5]">
-                    {path.linkText}
-                  </span>
-                  <div className="w-8 h-8 rounded-full border border-neutral-300 group-hover:border-white/30 flex items-center justify-center group-hover:bg-white/10 transition-colors duration-300">
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                  </div>
+                <div className="pt-5 border-t border-neutral-100 mt-auto">
+                  <a
+                    href={waLink(path.waText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${btnPrimary} w-full justify-between px-5`}
+                  >
+                    <span>{path.cta}</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
                 </div>
-              </motion.a>
-            );
-          })}
-        </motion.div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
 
       </div>
     </section>

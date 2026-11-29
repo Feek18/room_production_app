@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import MotionProvider from "@/components/common/MotionProvider";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -20,10 +21,10 @@ export const metadata: Metadata = {
     icon: "icon.svg",
   },
   title: {
-    default: "Room Production | Premium Apparel & Uniform Production Partner",
+    default: "Room Production | Your Production Partner",
     template: "%s | Room Production"
   },
-  description: "Kami membantu kamu, apa pun latar belakangmu: mahasiswa, brand lokal, komunitas, ataupun reseller, kami bisa bantu. Kini kamu bisa memiliki brand sendiri.",
+  description: "Kami membantu kamu memproduksi kebutuhan seragammu, membuka peluang usaha apparel, hingga membangun brandmu sendiri melalui partner produksi yang bisa diandalkan.",
   authors: [{ name: "Room Production" }],
   creator: "Room Production",
   publisher: "Room Production",
@@ -39,8 +40,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "/",
-    title: "Room Production | Premium Apparel & Uniform Production Partner",
-    description: "Kami membantu kamu, apa pun latar belakangmu: mahasiswa, brand lokal, komunitas, ataupun reseller, kami bisa bantu. Kini kamu bisa memiliki brand sendiri.",
+    title: "Room Production | Your Production Partner",
+    description: "Kami membantu kamu memproduksi kebutuhan seragammu, membuka peluang usaha apparel, hingga membangun brandmu sendiri melalui partner produksi yang bisa diandalkan.",
     siteName: "Room Production",
     images: [
       {
@@ -53,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Room Production | Premium Apparel & Uniform Partner",
-    description: "Kami membantu kamu, apa pun latar belakangmu: mahasiswa, brand lokal, komunitas, ataupun reseller, kami bisa bantu. Kini kamu bisa memiliki brand sendiri.",
+    title: "Room Production | Your Production Partner",
+    description: "Kami membantu kamu memproduksi kebutuhan seragammu, membuka peluang usaha apparel, hingga membangun brandmu sendiri melalui partner produksi yang bisa diandalkan.",
     images: ["/logo.jpg"]
   },
   robots: {
@@ -128,14 +129,13 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-full flex flex-col bg-[#FAF9F5] text-[#141517] selection:bg-[#141517] selection:text-[#FAF9F5]"
+        className="min-h-full flex flex-col bg-[#FAF9F5] text-[#111C2B] selection:bg-[#111C2B] selection:text-[#FAF9F5]"
         suppressHydrationWarning
       >
         <LanguageProvider>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </LanguageProvider>
       </body>
     </html>
   );
 }
-
