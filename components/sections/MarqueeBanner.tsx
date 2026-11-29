@@ -9,17 +9,17 @@ export default function MarqueeBanner() {
 
   return (
     <div
-      className="bg-[#101824] border-y border-[#243042] py-4"
+      className="bg-white border-b border-[#E5E7EB] py-3.5"
       aria-label={t("services.label")}
     >
       <div className={`${container} flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-2`}>
         {items.map((item) => (
-          <div key={item} className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 bg-[#0097C2]" aria-hidden="true" />
-            <span className="font-sans text-xs tracking-[0.16em] uppercase font-semibold text-slate-200">
-              {item}
-            </span>
-          </div>
+          <span
+            key={item}
+            className="font-sans text-xs tracking-[0.14em] uppercase font-semibold text-neutral-600"
+          >
+            {item}
+          </span>
         ))}
       </div>
     </div>

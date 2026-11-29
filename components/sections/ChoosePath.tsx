@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { container, section, h2, btnPrimary, waLink } from "@/components/common/ui";
+import { container, section, h2, textLink, waLink } from "@/components/common/ui";
 import Reveal from "@/components/common/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -39,21 +39,23 @@ export default function ChoosePath() {
     <section id="paths" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
       <div className={container}>
         
-        {/* Section Header */}
         <Reveal>
           <div className="max-w-xl mb-12 md:mb-16 text-left">
             <h2 className={h2}>{t("paths.heading")}</h2>
           </div>
         </Reveal>
 
-        {/* 3 Equal-Height Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-stretch">
-          {paths.map((path, idx) => (
-            <Reveal key={path.num} delay={idx * 0.06} className="h-full">
-              <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 md:p-8 flex flex-col justify-between h-full text-left hover:border-[#111C2B] transition-colors duration-200">
+        {/* Unified 3-column hairline-divided grid */}
+        <Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 bg-white border border-[#E5E7EB] rounded-md divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB]">
+            {paths.map((path) => (
+              <div
+                key={path.num}
+                className="p-8 lg:p-10 flex flex-col justify-between h-full text-left"
+              >
                 <div>
-                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-neutral-100">
-                    <span className="font-mono text-sm font-bold text-neutral-500">
+                  <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-[#E5E7EB]">
+                    <span className="font-mono text-xs font-bold text-neutral-400">
                       {path.num}
                     </span>
                     <span className="font-sans text-xs font-bold tracking-wider text-[#007A9E]">
@@ -67,26 +69,26 @@ export default function ChoosePath() {
                     </h3>
                   )}
 
-                  <p className="font-sans text-neutral-700 text-base leading-[1.6] mb-6">
+                  <p className="font-sans text-neutral-700 text-base leading-[1.65] mb-8">
                     {path.desc}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-neutral-100 mt-auto">
+                <div className="pt-4 mt-auto">
                   <a
                     href={waLink(path.waText)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${btnPrimary} w-full justify-between px-5`}
+                    className={textLink}
                   >
                     <span>{path.cta}</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
       </div>
     </section>

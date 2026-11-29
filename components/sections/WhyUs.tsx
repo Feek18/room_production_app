@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { container, section, h2 } from "@/components/common/ui";
 import Reveal from "@/components/common/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
@@ -19,39 +20,48 @@ export default function WhyUs() {
 
   return (
     <section id="why-us" className={`${section} bg-white border-b border-[#E5E7EB]`}>
-      <div className={container}>
+      <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start`}>
         
-        {/* Section Header */}
-        <Reveal>
-          <div className="max-w-xl mb-12 md:mb-16 text-left">
-            <h2 className={h2}>{t("why.heading")}</h2>
-          </div>
-        </Reveal>
+        {/* Left Sticky Column: Heading + Studio Photo (4 cols) */}
+        <div className="lg:col-span-4 lg:sticky lg:top-28 text-left">
+          <Reveal>
+            <h2 className={`${h2} mb-8`}>{t("why.heading")}</h2>
+            <div className="hidden lg:block relative w-full aspect-[4/5] bg-neutral-900 rounded-md overflow-hidden border border-[#E5E7EB]">
+              <Image
+                src="/images/SAVE_20260628_165952.jpg"
+                alt={t("port.2.title")}
+                fill
+                className="object-cover"
+                sizes="380px"
+              />
+            </div>
+          </Reveal>
+        </div>
 
-        {/* 7 Numbered Points in a 2-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
-          {reasons.map((item, idx) => (
-            <Reveal
-              key={item.num}
-              delay={idx * 0.04}
-              className={idx === 6 ? "md:col-span-2" : ""}
-            >
-              <div className="p-6 md:p-8 bg-[#FAF9F5] border border-[#E5E7EB] rounded-lg flex flex-col sm:flex-row items-start gap-5 h-full hover:border-[#111C2B] transition-colors duration-200">
-                <div className="font-mono text-2xl font-bold text-[#007A9E] tracking-tight shrink-0">
-                  {item.num}
-                </div>
-
-                <div>
-                  <h3 className="font-display font-bold text-xl text-[#111C2B] tracking-tight mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-neutral-700 text-base leading-[1.6]">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+        {/* Right Column: Clean Hairline-Divided 01-07 List (8 cols) */}
+        <div className="lg:col-span-8">
+          <Reveal>
+            <ol className="border-y border-[#E5E7EB] divide-y divide-[#E5E7EB] text-left">
+              {reasons.map((item) => (
+                <li
+                  key={item.num}
+                  className="py-6 md:py-7 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+                >
+                  <div className="sm:col-span-2 font-mono text-sm font-bold text-[#007A9E]">
+                    {item.num}
+                  </div>
+                  <div className="sm:col-span-10">
+                    <h3 className="font-display font-bold text-lg md:text-xl text-[#111C2B] mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="font-sans text-neutral-700 text-base leading-[1.6]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
 
       </div>

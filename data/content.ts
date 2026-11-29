@@ -28,7 +28,7 @@ export const content: Record<Language, TranslationDictionary> = {
 
     // Services strip
     "services.label": "Layanan kami",
-    "services.items": "Brand Apparel|Merchandise|White Label|Makloon|Reseller Program|Pattern Making|Sablon & Bordir",
+    "services.items": "Pakaian Brand|Merchandise|Label Kustom|Makloon|Program Reseller|Pembuatan Pola|Sablon & Bordir",
 
     // [SECTION 1 — HERO]
     "hero.title": "ROOM PRODUCTION",
@@ -37,7 +37,7 @@ export const content: Record<Language, TranslationDictionary> = {
     "hero.desc": "Kami membantu kamu memproduksi kebutuhan seragammu, membuka peluang usaha apparel, hingga membangun brandmu sendiri melalui partner produksi yang bisa diandalkan.",
     "hero.cta.primary": "Konsultasi via WhatsApp",
     "hero.cta.secondary": "Lihat Proses Kerja",
-    "hero.imgAlt": "Model mengenakan kemeja seragam hijau zaitun dengan aksen kain tenun di bagian dada, hasil produksi Room Production",
+    "hero.imgAlt": "Kemeja seragam hitam dengan aksen kain tenun di bagian bahu, dipajang di depan rak pakaian workshop Room Production",
 
     // [SECTION 2 — VISI & POSITIONING KAMI]
     "vision.sectionTitle": "Visi & Positioning Kami",
@@ -98,21 +98,21 @@ export const content: Record<Language, TranslationDictionary> = {
 
     // Products
     "prod.title": "Kategori Produk Utama",
-    "prod.desc": "Seragam, apparel untuk brand, dan merchandise. Semua diproduksi di workshop kami di Denpasar.",
+    "prod.desc": "Seragam, pakaian untuk brand, dan merchandise. Semua diproduksi di workshop kami di Denpasar.",
     "prod.cta": "Konsultasi sekarang",
-    "prod.1.title": "Uniform",
+    "prod.1.title": "Seragam",
     "prod.1.desc": "Seragam kustom dengan desain fungsional dan bahan yang tahan dipakai harian.",
-    "prod.1.items": "Seragam kantor & perusahaan|Kemeja PDL / PDH komunitas|Apron & seragam barista / cook|Polo shirt & kaos event",
+    "prod.1.items": "Seragam kantor & perusahaan|Kemeja PDL / PDH komunitas|Apron & seragam koki / barista|Kaos polo & kaos acara",
     "prod.1.wa": "Halo Room Production, saya ingin konsultasi produksi seragam.",
     "prod.1.imgAlt": "Kemeja seragam hitam dengan aksen kain tenun biru di bagian bahu, dipajang pada manekin",
-    "prod.2.title": "Brand Apparel",
-    "prod.2.desc": "Produksi pakaian dengan cutting modern (oversized, boxy, dan lainnya) untuk clothing brand milikmu.",
-    "prod.2.items": "Kaos oversized|Hoodie & crewneck fleece|Kemeja & celana linen|Kemeja kustom & jaket utility",
-    "prod.2.wa": "Halo Room Production, saya ingin konsultasi produksi brand apparel.",
+    "prod.2.title": "Pakaian Brand",
+    "prod.2.desc": "Produksi pakaian dengan potongan modern (oversized, boxy, dan lainnya) untuk brand pakaian milikmu.",
+    "prod.2.items": "Kaos oversized|Hoodie & crewneck fleece|Kemeja & celana linen|Kemeja kustom & jaket kerja",
+    "prod.2.wa": "Halo Room Production, saya ingin konsultasi produksi pakaian brand.",
     "prod.2.imgAlt": "Bagian belakang kaos putih dengan sablon desain Strong in Faith warna pink dan hijau",
-    "prod.3.title": "Merchandise",
+    "prod.3.title": "Merchandise & Suvenir",
     "prod.3.desc": "Produk tekstil kustom untuk kebutuhan branding perusahaan, kampus, maupun suvenir acara.",
-    "prod.3.items": "Totebag kanvas|Topi bordir (cap / bucket hat)|Tas belanja kustom|Merchandise tekstil lainnya",
+    "prod.3.items": "Tas kanvas (totebag)|Topi bordir|Tas belanja kustom|Merchandise tekstil lainnya",
     "prod.3.wa": "Halo Room Production, saya ingin konsultasi produksi merchandise.",
     "prod.3.imgAlt": "Kaos ungu dengan sablon logo Fakultas Pariwisata warna kuning di bagian dada",
 
@@ -121,22 +121,22 @@ export const content: Record<Language, TranslationDictionary> = {
     "port.desc": "Beberapa pesanan yang sudah kami kerjakan untuk brand, kampus, komunitas, dan perusahaan.",
     "port.wa": "Halo Room Production, saya tertarik dengan produksi seperti \"{title}\".",
     "port.1.title": "Kaos sablon \"Strong in Faith\"",
-    "port.1.cat": "Brand Apparel",
+    "port.1.cat": "Pakaian Brand",
     "port.2.title": "Jaket bordir DPM FTP Universitas Udayana",
     "port.2.cat": "Komunitas",
     "port.3.title": "Kemeja hitam dengan aksen kain tenun",
-    "port.3.cat": "Uniform",
+    "port.3.cat": "Seragam",
     "port.4.title": "Detail bordir logo SATU Team",
     "port.4.cat": "Bordir",
     "port.5.title": "Polo seragam motif tenun dengan bordir logo",
-    "port.5.cat": "Uniform",
+    "port.5.cat": "Seragam",
     "port.6.title": "Kaos sablon Fakultas Pariwisata",
-    "port.6.cat": "Merchandise",
+    "port.6.cat": "Merchandise & Suvenir",
 
     // FAQ
     "faq.title": "Pertanyaan Umum",
-    "faq.desc": "Seputar MOQ, jasa jahit (makloon), program reseller, dan bantuan desain.",
-    "faq.1.q": "Berapa minimum order (MOQ) untuk produksi?",
+    "faq.desc": "Seputar jumlah minimal pemesanan (MOQ), jasa jahit (makloon), program reseller, dan bantuan desain.",
+    "faq.1.q": "Berapa jumlah minimal pemesanan (MOQ) untuk produksi?",
     "faq.1.a": "Minimum order di Room Production adalah 24 pcs per desain/warna, dan ukurannya boleh dicampur sesuai kebutuhanmu.",
     "faq.2.q": "Apakah Room Production menerima jasa jahit saja (makloon)?",
     "faq.2.a": "Ya, kami menerima jasa jahit saja atau makloon sesuai permintaan dan spesifikasi desain darimu.",
@@ -207,7 +207,7 @@ export const content: Record<Language, TranslationDictionary> = {
     "hero.desc": "We help you produce your uniforms, open up apparel business opportunities, and build your own brand through a production partner you can rely on.",
     "hero.cta.primary": "Chat on WhatsApp",
     "hero.cta.secondary": "See Our Process",
-    "hero.imgAlt": "Model wearing an olive green uniform shirt with a woven fabric panel across the chest, made by Room Production",
+    "hero.imgAlt": "Black uniform shirt with a woven fabric panel across the shoulders, displayed in front of the Room Production garment rack",
 
     // [SECTION 2 — VISI & POSITIONING KAMI]
     "vision.sectionTitle": "Our Vision & Positioning",

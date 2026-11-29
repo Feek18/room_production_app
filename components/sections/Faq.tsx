@@ -13,47 +13,45 @@ export default function Faq() {
 
   return (
     <section id="faq" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
-      <div className={container}>
+      <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left`}>
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start text-left">
-          
-          {/* Left Column: Title & Consultation Card */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <Reveal>
-              <h2 className={`${h2} mb-4`}>{t("faq.title")}</h2>
-              <p className="font-sans text-neutral-700 text-base md:text-lg leading-[1.6] mb-8">
-                {t("faq.desc")}
+        {/* Left Column: Heading & Direct WhatsApp Action (5 cols) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <Reveal>
+            <h2 className={`${h2} mb-4`}>{t("faq.title")}</h2>
+            <p className="font-sans text-neutral-600 text-base md:text-lg leading-[1.6] mb-8">
+              {t("faq.desc")}
+            </p>
+
+            <div className="pt-6 border-t border-[#E5E7EB]">
+              <h3 className="font-display font-bold text-lg text-[#111C2B] mb-1.5">
+                {t("faq.help.title")}
+              </h3>
+              <p className="font-sans text-sm text-neutral-600 leading-[1.6] mb-5 max-w-sm">
+                {t("faq.help.desc")}
               </p>
+              <a
+                href={waLink(t("faq.help.wa"))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnPrimary}
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>{t("faq.help.btn")}</span>
+              </a>
+            </div>
+          </Reveal>
+        </div>
 
-              <div className="bg-white border border-[#E5E7EB] rounded-lg p-6 md:p-8 flex flex-col items-start gap-4">
-                <div>
-                  <h3 className="font-display font-bold text-xl text-[#111C2B] mb-2">
-                    {t("faq.help.title")}
-                  </h3>
-                  <p className="font-sans text-base text-neutral-700 leading-[1.6]">
-                    {t("faq.help.desc")}
-                  </p>
-                </div>
-                <a
-                  href={waLink(t("faq.help.wa"))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={btnPrimary}
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>{t("faq.help.btn")}</span>
-                </a>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Right Column: Accordion */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            {faqs.map((faq, index) => (
-              <FaqItem key={index} question={faq.question} answer={faq.answer} />
-            ))}
-          </div>
-
+        {/* Right Column: Hairline Accordion (7 cols) */}
+        <div className="lg:col-span-7">
+          <Reveal>
+            <div className="border-y border-[#E5E7EB] divide-y divide-[#E5E7EB]">
+              {faqs.map((faq, index) => (
+                <FaqItem key={index} question={faq.question} answer={faq.answer} />
+              ))}
+            </div>
+          </Reveal>
         </div>
 
       </div>
@@ -65,37 +63,24 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div
-      className={`border rounded-lg transition-colors duration-200 ${
-        isOpen
-          ? "bg-white border-[#111C2B]"
-          : "bg-white border-[#E5E7EB] hover:border-neutral-400"
-      }`}
-    >
+    <div>
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-6 min-h-14 flex items-center justify-between text-left cursor-pointer rounded-lg"
+        className="w-full py-6 min-h-14 flex items-center justify-between text-left cursor-pointer gap-4 group"
         aria-expanded={isOpen}
       >
-        <span className="font-display font-bold text-lg text-[#111C2B] pr-4">
+        <span className="font-display font-bold text-lg text-[#111C2B] group-hover:text-[#007A9E] transition-colors">
           {question}
         </span>
-        <span
-          className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors duration-200 shrink-0 ${
-            isOpen
-              ? "border-[#111C2B] bg-[#111C2B] text-white"
-              : "border-neutral-300 text-[#111C2B] bg-[#FAF9F5]"
-          }`}
-          aria-hidden="true"
-        >
-          {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+        <span className="text-neutral-500 group-hover:text-[#111C2B] shrink-0 transition-colors" aria-hidden="true">
+          {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
         </span>
       </button>
 
       {isOpen && (
-        <div className="px-6 pb-6 pt-0 border-t border-neutral-100">
-          <p className="font-sans text-neutral-700 text-base leading-[1.6] pt-4">
+        <div className="pb-6 pr-8">
+          <p className="font-sans text-neutral-600 text-base leading-[1.65]">
             {answer}
           </p>
         </div>

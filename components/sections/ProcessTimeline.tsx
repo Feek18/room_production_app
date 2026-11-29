@@ -19,24 +19,17 @@ export default function ProcessTimeline() {
     <section id="process" className={`${section} bg-white border-b border-[#E5E7EB]`}>
       <div className={container}>
         
-        {/* Section Header */}
         <Reveal>
           <div className="max-w-xl mb-12 md:mb-16 text-left">
             <h2 className={h2}>{t("process.heading")}</h2>
           </div>
         </Reveal>
 
-        {/* Desktop: Horizontal 5-step timeline */}
-        <div className="hidden lg:grid grid-cols-5 gap-6 relative">
-          <div className="absolute top-6 left-6 right-6 h-[2px] bg-[#E5E7EB] z-0" aria-hidden="true" />
-
+        {/* Desktop: 5-column horizontal architectural timeline */}
+        <div className="hidden lg:grid grid-cols-5 gap-8">
           {phases.map((phase, idx) => (
-            <Reveal key={phase.num} delay={idx * 0.05} className="relative z-10 flex flex-col text-left">
-              <div className="w-12 h-12 rounded-lg bg-[#111C2B] text-white flex items-center justify-center font-mono font-bold text-base mb-5">
-                {phase.num}
-              </div>
-
-              <span className="font-sans text-xs font-bold text-[#007A9E] tracking-wide mb-1">
+            <Reveal key={phase.num} delay={idx * 0.05} className="flex flex-col text-left border-t-2 border-[#111C2B] pt-5">
+              <span className="font-mono text-xs font-bold text-[#007A9E] tracking-wider mb-2">
                 {t("process.step")} {phase.num}
               </span>
 
@@ -44,33 +37,27 @@ export default function ProcessTimeline() {
                 {phase.title}
               </h3>
 
-              <p className="font-sans text-neutral-600 text-base leading-[1.6]">
+              <p className="font-sans text-neutral-600 text-[15px] leading-[1.6]">
                 {phase.desc}
               </p>
             </Reveal>
           ))}
         </div>
 
-        {/* Mobile & Tablet: Vertical timeline */}
-        <div className="lg:hidden flex flex-col gap-8 relative pl-8 border-l-2 border-[#E5E7EB] ml-3 text-left">
+        {/* Mobile & Tablet: clean vertical stepped list */}
+        <div className="lg:hidden flex flex-col divide-y divide-[#E5E7EB] border-y border-[#E5E7EB] text-left">
           {phases.map((phase, idx) => (
-            <Reveal key={phase.num} delay={idx * 0.05} className="relative">
-              <div
-                className="absolute -left-[43px] top-0.5 w-5 h-5 rounded-lg bg-[#111C2B] text-white text-[10px] font-mono font-bold flex items-center justify-center"
-                aria-hidden="true"
-              >
-                {phase.num}
+            <Reveal key={phase.num} delay={idx * 0.04} className="py-5">
+              <div className="flex items-baseline gap-3 mb-1.5">
+                <span className="font-mono text-xs font-bold text-[#007A9E] tracking-wider shrink-0">
+                  {t("process.step")} {phase.num}
+                </span>
+                <h3 className="font-display font-bold text-lg text-[#111C2B]">
+                  {phase.title}
+                </h3>
               </div>
 
-              <span className="font-sans text-xs font-bold text-[#007A9E] tracking-wide block mb-0.5">
-                {t("process.step")} {phase.num}
-              </span>
-
-              <h3 className="font-display font-bold text-lg text-[#111C2B] mb-1">
-                {phase.title}
-              </h3>
-
-              <p className="font-sans text-neutral-600 text-base leading-[1.6] max-w-lg">
+              <p className="font-sans text-neutral-600 text-base leading-[1.6]">
                 {phase.desc}
               </p>
             </Reveal>
