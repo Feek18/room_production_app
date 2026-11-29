@@ -16,7 +16,7 @@ export default function ProcessTimeline() {
   ];
 
   return (
-    <section id="process" className={`${section} bg-white border-b border-[#E5E7EB]`}>
+    <section id="alur-produksi" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
       <div className={container}>
         
         <Reveal>

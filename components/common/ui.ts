@@ -18,7 +18,16 @@ export const btnSecondary =
 export const textLink =
   "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#111C2B] underline decoration-[#D1D5DB] underline-offset-4 transition-colors hover:text-[#007A9E] hover:decoration-[#007A9E]";
 
-export const WHATSAPP_NUMBER = "6289644005097";
+import { siteConfig } from "@/config/site";
+
+export const WHATSAPP_NUMBER = siteConfig.whatsappNumber;
 
 export const waLink = (text: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+/** Returns true when a value is empty or still an unreplaced "[...]" placeholder. */
+export const isPlaceholder = (value?: string | null): boolean => {
+  if (!value) return true;
+  const trimmed = value.trim();
+  return trimmed.length === 0 || /\[[^\]]*\]/.test(trimmed);
+};

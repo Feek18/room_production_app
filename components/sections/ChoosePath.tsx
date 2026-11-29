@@ -36,7 +36,7 @@ export default function ChoosePath() {
   ];
 
   return (
-    <section id="paths" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
+    <section id="pilih-jalur" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
       <div className={container}>
         
         <Reveal>

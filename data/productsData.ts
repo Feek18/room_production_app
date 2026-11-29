@@ -10,7 +10,7 @@ export interface ProductItem {
 export const getProducts = (t: (key: string) => string): ProductItem[] => [
   {
     title: t("prod.1.title"),
-    image: "/images/IMG_1241.JPG.jpeg",
+    image: "/images/SAVE_20260628_170008.jpg",
     imgAlt: t("prod.1.imgAlt"),
     description: t("prod.1.desc"),
     items: t("prod.1.items").split("|"),

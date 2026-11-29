@@ -78,13 +78,21 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         </span>
       </button>
 
-      {isOpen && (
-        <div className="pb-6 pr-8">
-          <p className="font-sans text-neutral-600 text-base leading-[1.65]">
-            {answer}
-          </p>
+      {/* Answer always stays in DOM; CSS grid transition controls visibility */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+        aria-hidden={!isOpen}
+      >
+        <div className="overflow-hidden">
+          <div className="pb-6 pr-8">
+            <p className="font-sans text-neutral-600 text-base leading-[1.65]">
+              {answer}
+            </p>
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

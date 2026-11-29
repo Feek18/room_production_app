@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { content, Language } from "@/data/content";
 
 export type { Language };
@@ -22,15 +23,25 @@ export const useLanguage = () => {
 };
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>("id");
+  const pathname = usePathname();
+  const router = useRouter();
+  const isEnRoute = pathname === "/en" || pathname.startsWith("/en/");
+
+  const [language, setLanguageState] = useState<Language>(isEnRoute ? "en" : "id");
 
   useEffect(() => {
-    // Default is ID, check localStorage for saved preference
+    if (isEnRoute) {
+      setLanguageState("en");
+      return;
+    }
+
     const savedLang = localStorage.getItem("lang") as Language | null;
     if (savedLang === "en" || savedLang === "id") {
       setLanguageState(savedLang);
+    } else {
+      setLanguageState("id");
     }
-  }, []);
+  }, [isEnRoute]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -38,6 +49,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       localStorage.setItem("lang", lang);
     } catch {
       // Ignore localStorage access issues in restricted modes
+    }
+
+    if (lang === "en" && !isEnRoute) {
+      router.push("/en");
+    } else if (lang === "id" && isEnRoute) {
+      router.push("/");
     }
   };
 

@@ -16,6 +16,7 @@ export default function Logo({ className = "h-12", light = false }: LogoProps) {
       className={className}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
     >
       {/* --- LETTER R --- */}
       {/* Left bar of R */}

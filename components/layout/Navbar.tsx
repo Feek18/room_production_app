@@ -18,13 +18,12 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: t("nav.vision"), href: "#vision" },
-    { name: t("nav.process"), href: "#process" },
-    { name: t("nav.paths"), href: "#paths" },
-    { name: t("nav.whyUs"), href: "#why-us" },
-    { name: t("nav.products"), href: "#products" },
-    { name: t("nav.portfolio"), href: "#portfolio" },
+    { name: t("nav.paths"), href: "#pilih-jalur" },
+    { name: t("nav.portfolio"), href: "#portofolio" },
+    { name: t("nav.processWhy"), href: "#alur-produksi" },
+    { name: t("nav.products"), href: "#layanan" },
     { name: t("nav.faq"), href: "#faq" },
+    { name: t("nav.contact"), href: "#lokasi" },
   ];
 
   return (
@@ -111,10 +110,10 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage("id")}
-              className={`min-h-9 px-2 rounded text-xs inline-flex items-center gap-1 transition-colors cursor-pointer ${
+              className={`min-h-11 min-w-11 px-2.5 rounded text-xs inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 language === "id" ? "bg-[#111C2B] text-white" : "text-neutral-600"
               }`}
-              aria-label={t("nav.langId")}
+              title={t("nav.langId")}
               aria-pressed={language === "id"}
             >
               <IndonesiaFlag className="w-3.5 h-3.5 shrink-0" />
@@ -123,10 +122,10 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage("en")}
-              className={`min-h-9 px-2 rounded text-xs inline-flex items-center gap-1 transition-colors cursor-pointer ${
+              className={`min-h-11 min-w-11 px-2.5 rounded text-xs inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 language === "en" ? "bg-[#111C2B] text-white" : "text-neutral-600"
               }`}
-              aria-label={t("nav.langEn")}
+              title={t("nav.langEn")}
               aria-pressed={language === "en"}
             >
               <UKFlag className="w-3.5 h-3.5 shrink-0" />

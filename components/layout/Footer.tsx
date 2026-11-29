@@ -3,6 +3,7 @@
 import { ArrowRight, MessageCircle, MapPin, Clock, Phone } from "lucide-react";
 import Logo from "@/components/common/Logo";
 import { container, waLink } from "@/components/common/ui";
+import { siteConfig } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
@@ -50,16 +51,16 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
-                href="https://www.instagram.com/youniform.bali"
+                href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-md border border-[#243042] flex items-center justify-center hover:bg-white hover:text-[#111C2B] transition-colors text-neutral-300"
-                aria-label={t("foot.instagram")}
+                className="min-h-11 px-3.5 rounded-md border border-[#243042] inline-flex items-center gap-2 hover:bg-white hover:text-[#111C2B] transition-colors text-neutral-300 text-sm font-sans"
+                title={t("foot.instagram")}
               >
                 <svg
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -72,12 +73,13 @@ export default function Footer() {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
+                <span>{siteConfig.instagramHandle}</span>
               </a>
               <a
                 href={waLink(t("cta.wa"))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-md border border-[#243042] flex items-center justify-center hover:bg-[#0097C2] hover:text-white transition-colors text-neutral-300"
+                className="w-11 h-11 rounded-md border border-[#243042] flex items-center justify-center hover:bg-[#0097C2] hover:text-white transition-colors text-neutral-300"
                 aria-label={t("foot.whatsapp")}
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
@@ -91,13 +93,14 @@ export default function Footer() {
               {t("foot.nav")}
             </h3>
             <ul className="space-y-2.5 font-sans text-[15px] text-neutral-300">
-              <li><a href="#vision" className="hover:text-white transition-colors">{t("nav.vision")}</a></li>
-              <li><a href="#process" className="hover:text-white transition-colors">{t("nav.process")}</a></li>
-              <li><a href="#paths" className="hover:text-white transition-colors">{t("nav.paths")}</a></li>
-              <li><a href="#why-us" className="hover:text-white transition-colors">{t("nav.whyUs")}</a></li>
-              <li><a href="#products" className="hover:text-white transition-colors">{t("nav.products")}</a></li>
-              <li><a href="#portfolio" className="hover:text-white transition-colors">{t("nav.portfolio")}</a></li>
+              <li><a href="#pilih-jalur" className="hover:text-white transition-colors">{t("nav.paths")}</a></li>
+              <li><a href="#portofolio" className="hover:text-white transition-colors">{t("nav.portfolio")}</a></li>
+              <li><a href="#alur-produksi" className="hover:text-white transition-colors">{t("nav.process")}</a></li>
+              <li><a href="#kenapa-kami" className="hover:text-white transition-colors">{t("nav.whyUs")}</a></li>
+              <li><a href="#layanan" className="hover:text-white transition-colors">{t("nav.products")}</a></li>
+              <li><a href="#tentang-kami" className="hover:text-white transition-colors">{t("nav.vision")}</a></li>
               <li><a href="#faq" className="hover:text-white transition-colors">{t("nav.faq")}</a></li>
+              <li><a href="#lokasi" className="hover:text-white transition-colors">{t("nav.contact")}</a></li>
             </ul>
           </div>
 
@@ -117,8 +120,8 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-neutral-400 shrink-0" aria-hidden="true" />
-                <a href="tel:+6289644005097" className="hover:text-white transition-colors">
-                  +62 896-4400-5097
+                <a href={siteConfig.phoneHref} className="hover:text-white transition-colors">
+                  {siteConfig.whatsappDisplay}
                 </a>
               </p>
               <p className="text-xs text-neutral-400 pt-2">
@@ -134,8 +137,8 @@ export default function Footer() {
           <div>
             &copy; {new Date().getFullYear()} {t("foot.rights")}
           </div>
-          <div className="tracking-widest uppercase">
-            {t("foot.location")}
+          <div>
+            {siteConfig.brandName} · Instagram: {siteConfig.instagramHandle}
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { container, section, h2 } from "@/components/common/ui";
+import { siteConfig } from "@/config/site";
 import Reveal from "@/components/common/Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { getContactDetails } from "@/data/mapData";
@@ -10,7 +11,7 @@ export default function MapSection() {
   const contactDetails = getContactDetails(t);
 
   return (
-    <section id="contact" className={`${section} bg-white border-b border-[#E5E7EB]`}>
+    <section id="lokasi" className={`${section} bg-white border-b border-[#E5E7EB]`}>
       <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center text-left`}>
         
         {/* Contact Info (5 cols) */}
@@ -67,7 +68,7 @@ export default function MapSection() {
           <Reveal delay={0.1}>
             <div className="w-full h-[360px] md:h-[440px] bg-neutral-100 border border-[#E5E7EB] rounded-md overflow-hidden">
               <iframe
-                src="https://maps.google.com/maps?q=Konveksi%20Bali%20-%20Youniform%20konveksi%20office,%20Jalan%20Tukad%20Batanghari%20VII,%20Dauh%20Puri%20Klod,%20Kota%20Denpasar,%20Bali&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src={siteConfig.googleMapsEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

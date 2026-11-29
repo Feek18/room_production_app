@@ -12,7 +12,7 @@ export default function Products() {
   const products = getProducts(t);
 
   return (
-    <section id="products" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
+    <section id="layanan" className={`${section} bg-[#FAF9F5] border-b border-[#E5E7EB]`}>
       <div className={container}>
         
         <Reveal>
@@ -35,8 +35,9 @@ export default function Products() {
                     src={prod.image}
                     alt={prod.imgAlt}
                     fill
+                    loading="lazy"
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 380px"
+                    sizes="(max-width: 1024px) calc(100vw - 48px), 370px"
                   />
                 </div>
 

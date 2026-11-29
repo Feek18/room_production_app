@@ -50,7 +50,7 @@ export default function Hero() {
                 <span>{t("hero.cta.primary")}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
-              <a href="#process" className={textLink}>
+              <a href="#alur-produksi" className={textLink}>
                 <span>{t("hero.cta.secondary")}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -68,7 +68,7 @@ export default function Hero() {
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 440px"
+                sizes="(max-width: 640px) calc(100vw - 48px), 440px"
               />
             </div>
           </Reveal>

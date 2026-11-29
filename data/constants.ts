@@ -1,1 +1,3 @@
-export const OPERATIONAL_HOURS = "09.00 - 17.00";
+import { siteConfig } from "@/config/site";
+
+export const OPERATIONAL_HOURS = siteConfig.openingHours.hours;
